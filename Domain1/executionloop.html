@@ -52,8 +52,19 @@
         <h2>Phase I: Blueprint</h2>
 
         <div class="lesson-copy">
-          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim.</p>
-          <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim.</p>
+          <p>The API execution loop relies on the fact that the Anthropic Claude API is completely stateless, meaning every request must include 
+            the full conversation history alongside the array of available tools. When a request is sent, the model processes the 
+            conversation context and returns a payload containing a `stop_reason``. If `stop_reason` equals `tool_use`, the model 
+            indicates its intent to call an external function rather than concluding the response. The client application then executes 
+            that function, appends both the assistant's tool request block and the user-role tool execution output back into the message 
+            history array, and sends the updated conversation context back to the API to continue the cycle.</p>
+
+          <p>This cycle continues until the model evaluates the message history and returns a `stop_reason` of `end_turn`, which acts as the 
+            only valid primary exit condition signaling that the model has completed the request and returned the final text answer. The 
+            sources strongly warn against common loop exit anti-patterns—such as parsing natural language output for completion phrases like 
+            "task complete", inspecting return content types, or using max iteration counts as the primary exit trigger. Max iteration 
+            caps should strictly serve as a backup safety ceiling to prevent runaway or infinite loops, while `end_turn` remains the definitive 
+            signal for terminating execution.</p>
         </div>
 
         <article class="lesson-visual-card">
