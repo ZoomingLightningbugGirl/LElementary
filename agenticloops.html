@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L Elementary | Agentic Loops</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="lesson-page">
+    <aside class="lesson-sidebar">
+      <a class="lesson-back" href="curriculum.html" aria-label="Back to curriculum">
+        <span>Curriculum</span>
+        <span class="back-icon">&#8249;</span>
+      </a>
+
+      <nav class="lesson-nav" aria-label="Lesson sections">
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+        <a href="#"></a>
+      </nav>
+    </aside>
+
+    <main class="lesson-content">
+      <section class="lesson-overview">
+        <h1>Agentic Looping</h1>
+        <h2>Phase I: Blueprint</h2>
+
+        <div class="lesson-copy">
+          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim.</p>
+          <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim.</p>
+        </div>
+
+        <article class="lesson-visual-card">
+          <div class="visual-brand">
+            <div class="visual-icon" aria-hidden="true">
+              <span class="icon-flag"></span>
+              <span class="icon-bot">&#9632;</span>
+              <span class="icon-ribbon"></span>
+            </div>
+            <h3>MASTERING CLAUDE CODE<br>&amp; AGENTIC ARCHITECTURE</h3>
+            <p>An agentic CLI coding harness that automates software development using iterative model loops and isolated sub-agents.</p>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature-row">
+              <div class="feature-illustration feature-one" aria-hidden="true">&#128421;</div>
+              <div>
+                <h4>Autonomous Agentic CLI Tool</h4>
+                <p>Operates directly in your terminal to read codebases, edit files, and execute development tools.</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-illustration feature-two" aria-hidden="true">&#8635;</div>
+              <div>
+                <h4>Single-Model Agentic Loop</h4>
+                <p>Executes task loops using one model throughout, driving actions strictly via tool calls and stop reasons.</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-illustration feature-three" aria-hidden="true">&#9968;</div>
+              <div>
+                <h4>Purpose-Driven Model Tiers</h4>
+                <p>Uses Sonnet for daily coding, Opus for complex reasoning, and Haiku for fast, lightweight tasks.</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-illustration feature-four" aria-hidden="true">&#128104;</div>
+              <div>
+                <h4>Isolated Sub-Agent Contexts</h4>
+                <p>Spawns sub-agents on a clean slate, requiring coordinators to explicitly pass required context to prevent contamination.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lesson-quiz">
+        <h2>Quiz Time!</h2>
+        <form id="lesson-quiz-form">
+          <fieldset>
+            <legend>What does the `stop_reason` field in a Claude API response signify?</legend>
+            <label><input type="radio" name="answer" value="a">The specific error message produced when a tool fails to execute.</label>
+            <label><input type="radio" name="answer" value="b">The HTTP status code returned by the server infrastructure.</label>
+            <label><input type="radio" name="answer" value="c">The explicit condition or status explaining why the model halted its execution loop.</label>
+            <label><input type="radio" name="answer" value="d">The specific error message produced when a tool fails to execute.</label>
+          </fieldset>
+          <button type="submit">Submit</button>
+          <p class="quiz-result" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('lesson-quiz-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const answer = new FormData(event.currentTarget).get('answer');
+        const result = event.currentTarget.querySelector('.quiz-result');
+        if (!answer) {
+          result.textContent = 'Please select an answer.';
+        } else if (answer === 'c') {
+          result.textContent = 'Correct!';
+        } else {
+          result.textContent = 'Not quite. Try again.';
+        }
+      });
+    </script>
+  </body>
+</html>
